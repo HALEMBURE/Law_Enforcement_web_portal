@@ -1,0 +1,84 @@
+@model IEnumerable<Complaint>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var complaints = Model.ToList();
+    var submittedCount = complaints.Count(c => c.Status == ComplaintStatus.Submitted);
+    var inProgressCount = complaints.Count(c => c.Status == ComplaintStatus.InProgress || c.Status == ComplaintStatus.UnderReview);
+    var resolvedCount = complaints.Count(c => c.Status == ComplaintStatus.Resolved);
+}
+
+<section class="fade-up mb-4">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Operations overview</p>
+            <h1 class="section-title mb-2">Admin dashboard</h1>
+            <p class="section-copy mb-0">Review incoming complaints, monitor active work, and open individual records for status updates.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="metric-card">
+            <p class="metric-label">New submissions</p>
+            <p class="metric-value">@submittedCount</p>
+            <p class="muted-copy mb-0">Complaints awaiting initial action.</p>
+        </div>
+        <div class="metric-card">
+            <p class="metric-label">Active review</p>
+            <p class="metric-value">@inProgressCount</p>
+            <p class="muted-copy mb-0">Cases currently being handled or reviewed.</p>
+        </div>
+        <div class="metric-card">
+            <p class="metric-label">Resolved</p>
+            <p class="metric-value">@resolvedCount</p>
+            <p class="muted-copy mb-0">Closed cases with final disposition.</p>
+        </div>
+        <div class="metric-card">
+            <p class="metric-label">Total records</p>
+            <p class="metric-value">@complaints.Count</p>
+            <p class="muted-copy mb-0">Visible complaints in the current dashboard list.</p>
+        </div>
+    </div>
+</section>
+
+<div class="table-card fade-up-delay">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Complaint No.</th>
+                    <th>Citizen</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!complaints.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="empty-state">No complaints available.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var complaint in complaints)
+                    {
+                        var statusClass = $"status-{complaint.Status.ToString().Replace("_", string.Empty).ToLowerInvariant()}";
+
+                        <tr>
+                            <td><strong>@complaint.ComplaintNumber</strong></td>
+                            <td>@complaint.Citizen?.FullName</td>
+                            <td>@complaint.Subject</td>
+                            <td><span class="status-badge @statusClass">@complaint.Status</span></td>
+                            <td>@complaint.SubmittedAt.ToString("dd-MMM-yyyy")</td>
+                            <td>
+                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@complaint.Id">Update</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

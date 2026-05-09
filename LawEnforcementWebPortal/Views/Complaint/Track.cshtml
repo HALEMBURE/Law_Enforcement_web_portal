@@ -1,0 +1,57 @@
+@model IEnumerable<Complaint>
+@{
+    ViewData["Title"] = "Track Complaints";
+}
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Citizen dashboard</p>
+        <h1 class="section-title mb-2">My complaint status</h1>
+        <p class="section-copy mb-0">Review all submitted complaints, their current status, and any remarks shared by administrators.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">New Complaint</a>
+</div>
+
+<div class="table-card fade-up">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Complaint No.</th>
+                    <th>Subject</th>
+                    <th>Submitted At</th>
+                    <th>Status</th>
+                    <th>Admin Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="empty-state">No complaints submitted yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var complaint in Model)
+                    {
+                        var statusClass = $"status-{complaint.Status.ToString().Replace("_", string.Empty).ToLowerInvariant()}";
+
+                        <tr>
+                            <td><strong>@complaint.ComplaintNumber</strong></td>
+                            <td>@complaint.Subject</td>
+                            <td>@complaint.SubmittedAt.ToString("dd-MMM-yyyy hh:mm tt")</td>
+                            <td><span class="status-badge @statusClass">@complaint.Status</span></td>
+                            <td>@(string.IsNullOrWhiteSpace(complaint.AdminRemarks) ? "Pending update" : complaint.AdminRemarks)</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

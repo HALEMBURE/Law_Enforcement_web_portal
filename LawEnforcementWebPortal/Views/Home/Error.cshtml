@@ -1,0 +1,12 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="alert alert-danger">
+    <h2>An error occurred while processing your request.</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p>Request ID: <strong>@Model.RequestId</strong></p>
+    }
+</div>

@@ -1,0 +1,65 @@
+@model ComplaintCreateViewModel
+@{
+    ViewData["Title"] = "Submit FIR";
+}
+
+<section class="form-shell">
+    <div class="surface-card form-panel fade-up">
+        <div class="form-intro">
+            <p class="eyebrow">Citizen reporting</p>
+            <h1 class="section-title">Submit a new complaint</h1>
+            <p class="section-copy mb-0">Keep the summary specific and factual so the record is easier to review and act on.</p>
+        </div>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Subject" class="form-label"></label>
+                <input asp-for="Subject" class="form-control" placeholder="Short summary of the complaint" />
+                <span asp-validation-for="Subject" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="5" class="form-control" placeholder="Describe what happened, who was involved, and any important sequence of events."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="IncidentLocation" class="form-label"></label>
+                    <input asp-for="IncidentLocation" class="form-control" placeholder="Location of incident" />
+                    <span asp-validation-for="IncidentLocation" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label asp-for="IncidentDate" class="form-label"></label>
+                    <input asp-for="IncidentDate" class="form-control" />
+                    <span asp-validation-for="IncidentDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="panel-actions">
+                <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                <a class="btn btn-outline-secondary" asp-action="Track">View Existing Complaints</a>
+            </div>
+        </form>
+    </div>
+
+    <aside class="dashboard-card context-panel fade-up-delay">
+        <h2 class="feature-card-title">Submission guidance</h2>
+        <ul class="list-clean list-tick mb-4">
+            <li>Use a direct and descriptive subject line</li>
+            <li>Include the incident date as accurately as possible</li>
+            <li>Keep the description factual and easy to follow</li>
+        </ul>
+        <div class="metric-card">
+            <p class="metric-label">After submission</p>
+            <p class="metric-value">Trackable</p>
+            <p class="muted-copy mb-0">The portal generates a complaint number and shows later status updates in your tracking view.</p>
+        </div>
+    </aside>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

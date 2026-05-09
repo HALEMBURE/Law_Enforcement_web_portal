@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-panel fade-up mb-4">
+    <p class="eyebrow">Digital intake and review</p>
+    <h1 class="hero-title">A calmer, clearer way to report and manage cases.</h1>
+    <p class="hero-copy mb-4">
+        This portal gives citizens a straightforward way to file complaints and lets administrators
+        review, update, and track them in one place without unnecessary friction.
+    </p>
+    <div class="hero-actions">
+        @if (User.Identity?.IsAuthenticated == false)
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Create Citizen Account</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">Citizen Login</a>
+            <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Login" asp-route-admin="true">Admin Access</a>
+        }
+        else if (User.IsInRole(UserRoles.Citizen))
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Complaint" asp-action="Create">Submit a Complaint</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Complaint" asp-action="Track">Track My Cases</a>
+        }
+        else if (User.IsInRole(UserRoles.Admin))
+        {
+            <a class="btn btn-light btn-lg" asp-controller="Admin" asp-action="Dashboard">Open Dashboard</a>
+        }
+    </div>
+    <div class="hero-band">
+        <div class="band-item">
+            <strong>Citizen-first flow</strong>
+            <span>Simple registration, clear forms, quick case tracking.</span>
+        </div>
+        <div class="band-item">
+            <strong>Admin visibility</strong>
+            <span>Status updates and remarks stay organized in one queue.</span>
+        </div>
+        <div class="band-item">
+            <strong>Built for growth</strong>
+            <span>Strong foundation for notifications, audit logs, and role expansion.</span>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5 fade-up-delay">
+    <div class="page-heading">
+        <div>
+            <h2 class="section-title">What the portal already does well</h2>
+            <p class="section-copy section-subtitle">The current feature set covers the core lifecycle from account creation to complaint review.</p>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+        <article class="surface-card">
+            <div class="feature-icon">01</div>
+            <h3 class="feature-card-title">Guided onboarding</h3>
+            <p class="panel-copy mb-0">Citizens can register with basic identity details and move directly into reporting without navigating a complex system.</p>
+        </article>
+        <article class="surface-card">
+            <div class="feature-icon">02</div>
+            <h3 class="feature-card-title">Structured reporting</h3>
+            <p class="panel-copy mb-0">Complaint capture includes subject, incident summary, location, and date so the record starts with useful operational context.</p>
+        </article>
+        <article class="surface-card">
+            <div class="feature-icon">03</div>
+            <h3 class="feature-card-title">Status transparency</h3>
+            <p class="panel-copy mb-0">Citizens can revisit prior submissions and see whether a complaint is submitted, under review, in progress, resolved, or rejected.</p>
+        </article>
+    </div>
+</section>
+
+<section class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="notice-card h-100">
+            <h3 class="feature-card-title">Citizen experience</h3>
+            <p class="panel-copy">The portal is already pointed in the right direction for public-facing use because the core actions are easy to understand.</p>
+            <ul class="list-clean list-tick">
+                <li>Quick online complaint registration</li>
+                <li>Persistent complaint numbers for tracking</li>
+                <li>Single place to review remarks and status</li>
+                <li>Accessible from mobile and desktop browsers</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="notice-card h-100">
+            <h3 class="feature-card-title">Administrator workflow</h3>
+            <p class="panel-copy">On the operations side, the project already has the bones of a practical dashboard for intake triage and case progression.</p>
+            <ul class="list-clean list-tick">
+                <li>Centralized list of incoming complaints</li>
+                <li>Editable status and investigation remarks</li>
+                <li>Linked citizen context alongside each complaint</li>
+                <li>Clear separation between public and admin areas</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="notice-card h-100">
+            <h3 class="feature-card-title">Design note</h3>
+            <p class="panel-copy mb-0">
+                The landing page now uses cleaner language, a warmer civic visual tone, and more intentional layout spacing.
+                It should feel much less like a default Bootstrap template and more like a purpose-built service portal.
+            </p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="metric-card h-100">
+            <p class="metric-label">Current focus</p>
+            <p class="metric-value">UI Refresh</p>
+            <p class="muted-copy mb-0">Next rounds can improve search, filtering, activity history, and form guidance.</p>
+        </div>
+    </div>
+</section>
+
+@if (User.Identity?.IsAuthenticated == false)
+{
+    <section class="notice-card">
+        <h3 class="feature-card-title">Demo access</h3>
+        <p class="panel-copy mb-2">For local testing, the seeded admin account is still shown here so you can move through the redesigned admin screens easily.</p>
+        <p class="mb-0"><strong>Email:</strong> admin@lawportal.com<br /><strong>Password:</strong> Admin@123</p>
+    </section>
+}

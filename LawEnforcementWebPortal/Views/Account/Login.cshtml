@@ -1,0 +1,59 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = Model.IsAdminLogin ? "Admin Login" : "Citizen Login";
+}
+
+<section class="auth-shell">
+    <div class="dashboard-card auth-panel fade-up">
+        <p class="eyebrow">Secure sign in</p>
+        <h1 class="section-title">@(Model.IsAdminLogin ? "Administrator access" : "Citizen login")</h1>
+        <p class="section-copy mb-4">
+            @(Model.IsAdminLogin
+                ? "Use your administrator account to review incoming complaints, update statuses, and add official remarks."
+                : "Sign in to file a new complaint, review earlier submissions, and check case progress in one place.")
+        </p>
+        <div class="stats-grid">
+            <div class="metric-card">
+                <p class="metric-label">Access type</p>
+                <p class="metric-value">@(Model.IsAdminLogin ? "Admin" : "Citizen")</p>
+                <p class="muted-copy mb-0">The interface adapts to your role after authentication.</p>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Portal flow</p>
+                <p class="metric-value">Simple</p>
+                <p class="muted-copy mb-0">Minimal steps, direct navigation, and cleaner action hierarchy.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="surface-card auth-panel fade-up-delay">
+        <div class="form-intro">
+            <h2 class="section-title mb-2">Enter your credentials</h2>
+            <p class="panel-copy mb-0">Your session will route you to the correct dashboard after successful sign in.</p>
+        </div>
+        <form asp-action="Login" method="post">
+            <input asp-for="IsAdminLogin" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn @(Model.IsAdminLogin ? "btn-dark" : "btn-primary") w-100">
+                @(Model.IsAdminLogin ? "Sign In as Admin" : "Sign In")
+            </button>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

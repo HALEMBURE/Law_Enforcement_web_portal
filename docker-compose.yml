@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: lawportal-db
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: YourStrongPassword123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - lawportal-network
+
+  # Web Application
+  webapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lawportal-web
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: https://+:443;http://+:80
+      ConnectionStrings__DefaultConnection: Server=sqlserver,1433;Initial Catalog=LawEnforcementDB;User ID=sa;Password=YourStrongPassword123!;TrustServerCertificate=true;
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - sqlserver
+    volumes:
+      - ./LawEnforcementWebPortal/appsettings.Production.json:/app/appsettings.Production.json
+    networks:
+      - lawportal-network
+
+volumes:
+  sqlserver-data:
+
+networks:
+  lawportal-network:
+    driver: bridge

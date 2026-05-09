@@ -1,0 +1,74 @@
+@model AdminComplaintUpdateViewModel
+@{
+    ViewData["Title"] = "Update Complaint";
+}
+
+<section class="form-shell">
+    <div class="dashboard-card context-panel fade-up">
+        <p class="eyebrow">Complaint review</p>
+        <h1 class="section-title">Update complaint record</h1>
+        <p class="section-copy mb-4">Review the submitted details, adjust the case status, and leave remarks that the citizen can understand.</p>
+
+        <div class="mb-3">
+            <label class="form-label">Complaint Number</label>
+            <div class="readonly-box">@Model.ComplaintNumber</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Citizen Name</label>
+            <div class="readonly-box">@Model.CitizenName</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Subject</label>
+            <div class="readonly-box">@Model.Subject</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <div class="readonly-box textarea-like">@Model.Description</div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Incident Location</label>
+                <div class="readonly-box">@Model.IncidentLocation</div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Incident Date</label>
+                <div class="readonly-box">@Model.IncidentDate.ToString("dd-MMM-yyyy")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="surface-card form-panel fade-up-delay">
+        <div class="form-intro">
+            <h2 class="section-title mb-2">Status and remarks</h2>
+            <p class="panel-copy mb-0">Keep remarks concise and useful, especially if they will be shown back to the citizen.</p>
+        </div>
+        <form asp-action="Edit" method="post">
+            <input asp-for="Id" type="hidden" />
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" asp-items="ViewBag.StatusList" class="form-select"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="AdminRemarks" class="form-label"></label>
+                <textarea asp-for="AdminRemarks" rows="5" class="form-control" placeholder="Add review notes or the latest update for this complaint"></textarea>
+                <span asp-validation-for="AdminRemarks" class="text-danger"></span>
+            </div>
+
+            <div class="panel-actions">
+                <button type="submit" class="btn btn-dark">Save Changes</button>
+                <a class="btn btn-outline-secondary" asp-action="Dashboard">Back to Dashboard</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
